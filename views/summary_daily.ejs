@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Summary</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="summary-container">
+  <h1>☀️ Daily Summary</h1>
+
+  <div class="summary-card">
+    <p>📅 <%= date %></p>
+    <p>💰 Income: <strong>Rp <%= income.toLocaleString() %></strong></p>
+    <p>💸 Expense: <strong>Rp <%= expense.toLocaleString() %></strong></p>
+
+    <div class="empty-illustration">
+  <img src="/mascot.png">
+  <p>Belum ada pengeluaran hari ini ✨</p>
+</div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('dailyChart'), {
+  type: 'doughnut',
+  data: {
+    labels: <%- JSON.stringify(labels) %>,
+    datasets: [{
+      data: <%- JSON.stringify(values) %>,
+      backgroundColor: ['#FFD66B','#FF914D','#FFB3C6','#2F3FA4']
+    }]
+  },
+  options: {
+    plugins:{ legend:{ position:'bottom' }},
+    cutout:'60%'
+  }
+})
+</script>
+
+</body>
+</html>

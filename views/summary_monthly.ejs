@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Monthly Summary</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="summary-container">
+  <h1>🗓 Monthly Summary</h1>
+
+  <div class="summary-card">
+    <p>📆 Bulan: <%= month %> / <%= year %></p>
+    <p>💸 Total Expense: 
+      <strong>Rp <%= expense.toLocaleString() %></strong>
+    </p>
+
+    <div class="chart-box medium">
+      <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <ul class="week-list">
+      <% labels.forEach((w,i)=>{ %>
+        <li>
+          <strong><%= w %></strong> :
+          Rp <%= values[i].toLocaleString() %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: {
+    labels: <%- JSON.stringify(labels) %>,
+    datasets: [{
+      label: 'Pengeluaran per Minggu',
+      data: <%- JSON.stringify(values) %>,
+      borderColor:'#2F3FA4',
+      backgroundColor:'#2F3FA433',
+      fill:true,
+      tension:0.4
+    }]
+  },
+  options:{
+    plugins:{ legend:{ display:true }},
+    scales:{ y:{ beginAtZero:true }}
+  }
+})
+</script>
+
+</body>
+</html>

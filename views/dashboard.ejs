@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1 class="title">📊 Financial Dashboard</h1>
+
+<div class="money-flow">
+  <div class="flow-card income">💰 Income<br>Rp <%= income.toLocaleString() %></div>
+  <div class="flow-card expense">💸 Expense<br>Rp <%= expense.toLocaleString() %></div>
+  <div class="flow-card balance">🔄 Balance<br>Rp <%= balance.toLocaleString() %></div>
+</div>
+
+<div style="max-width:400px;margin:30px auto;">
+  <canvas id="flowChart"></canvas>
+</div>
+
+<p class="insight"><%= insight %></p>
+
+<div class="nav-btn">
+  <a href="/add" class="btn">➕ Input Data</a>
+  <a href="/summary/daily" class="btn">☀️ Daily</a>
+  <a href="/summary/weekly" class="btn">📆 Weekly</a>
+  <a href="/summary/monthly" class="btn">🗓 Monthly</a>
+</div>
+
+<script>
+const ctx = document.getElementById('flowChart')
+
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: <%- JSON.stringify(categoryLabels) %>,
+    datasets: [{
+      data: <%- JSON.stringify(categoryValues) %>,
+      backgroundColor: [
+        '#FFD66B',
+        '#FF914D',
+        '#FFB3C6',
+        '#2F3FA4',
+        '#6BCB77'
+      ],
+      borderWidth: 2
+    }]
+  },
+  options: {
+    plugins: {
+      legend: {
+        position: 'bottom'
+      }
+    }
+  }
+})
+</script>
+<img src="/mascot.png" class="mascot">
+
+</body>
+</html>

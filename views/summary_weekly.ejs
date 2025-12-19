@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weekly Summary</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="summary-container">
+  <h1>📆 Weekly Summary</h1>
+
+  <div class="summary-card">
+    <p>🗓 Periode: <%= start %> s/d <%= end %></p>
+    <p>💸 Total Expense: 
+      <strong>Rp <%= expense.toLocaleString() %></strong>
+    </p>
+
+    <div class="chart-box medium">
+      <canvas id="weeklyChart"></canvas>
+    </div>
+
+    <ul class="day-list">
+      <% labels.forEach((l,i)=>{ %>
+        <li>
+          <strong><%= l %></strong> :
+          Rp <%= values[i].toLocaleString() %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('weeklyChart'), {
+  type: 'bar',
+  data: {
+    labels: <%- JSON.stringify(labels) %>,
+    datasets: [{
+      label: 'Pengeluaran Harian',
+      data: <%- JSON.stringify(values) %>,
+      backgroundColor: '#FF914D',
+      borderRadius: 10
+    }]
+  },
+  options:{
+    plugins:{
+      legend:{ display:false },
+      tooltip:{
+        callbacks:{
+          title:(context)=>{
+            return '📅 ' + context[0].label
+          },
+          label:(context)=>{
+            return '💸 Rp ' + context.parsed.y.toLocaleString()
+          }
+        }
+      }
+    },
+    scales:{
+      y:{
+        beginAtZero:true,
+        ticks:{
+          callback:(value)=>{
+            return 'Rp ' + value.toLocaleString()
+          }
+        }
+      }
+    }
+  }
+})
+</script>
+
+
+</body>
+</html>

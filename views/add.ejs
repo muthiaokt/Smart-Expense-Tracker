@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>➕ Tambah Data</h1>
+
+  <form method="POST">
+    <input name="title" placeholder="Judul" required>
+    <input name="amount" type="number" required>
+
+    <select name="type">
+      <option value="income">💰 Pendapatan</option>
+      <option value="expense">💸 Pengeluaran</option>
+    </select>
+
+    <select name="category">
+      <option>🍔 Makan</option>
+      <option>🚗 Transport</option>
+      <option>🎓 Pendidikan</option>
+    </select>
+
+    <input name="date" type="date" required>
+    <button class="btn">Simpan</button>
+  </form>
+</body>
+</html>
